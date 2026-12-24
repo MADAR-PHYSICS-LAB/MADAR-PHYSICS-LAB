@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MADAR PHYSICS LAB | Experiment 02</title>
+<title>PEXAVO| Experiment 02</title>
 <style>
 :root{--bg:#071426;--panel:#10243d;--cyan:#55d8ff;--gold:#e8c77a;--text:#eef6ff;--muted:#a9bdd2;--line:#29435f}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#16365a 0,transparent 32%),linear-gradient(145deg,#06101f,#0a1d34 65%,#071426);color:var(--text);font-family:Tahoma,Arial,sans-serif}
@@ -14,7 +14,7 @@ main{max-width:1080px;margin:28px auto;padding:0 18px}.intro{text-align:center;m
 .formula{margin-top:18px;padding:15px;background:#08182a;border-radius:12px;border:1px solid #223c58;line-height:2}.formula code{color:var(--gold);font-size:16px}.note{color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}.explain{margin-top:18px;line-height:1.9;color:#d8e6f3}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.chartbox{background:#08182a;border:1px solid #223c58;border-radius:13px;padding:14px;min-width:0}.chartbox h3{margin:0 0 8px;color:var(--gold);font-size:15px}.chartbox canvas{width:100%;height:220px;display:block}.chartbox p{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.7}.quiz{margin-top:18px}.quiz label{display:block;margin:9px 0}.feedback{color:var(--gold);min-height:24px;margin-top:10px;font-size:14px}footer{text-align:center;color:#718ba4;font-size:12px;padding:25px}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.scene{height:300px}.charts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="brand">MADAR PHYSICS LAB</div><div class="tag">نفهم الفيزياء… ونكتشف العالم</div></header>
+<header><div class="brand">PEXAVO</div><div class="tag">نفهم الفيزياء… ونكتشف العالم</div></header>
 <main><section class="intro"><div class="eyebrow">المختبر التفاعلي · التجربة 02</div><h1>السقوط الحر: كيف يسقط الجسم؟</h1><p>غيّري ارتفاع الجسم، ثم ابدئي السقوط وشاهدي كيف تتغير سرعته مع الزمن. نهمل مقاومة الهواء ونفترض أن تسارع الجاذبية ثابت.</p></section>
 <div class="grid">
 <section class="card"><h2>مشهد السقوط</h2><div class="scene" id="scene"><div class="measure" id="heightLabel">الارتفاع: 20 m</div><div class="height-line"></div><div class="ball" id="ball"></div><div class="ground"></div></div>
@@ -37,7 +37,7 @@ main{max-width:1080px;margin:28px auto;padding:0 18px}.intro{text-align:center;m
 <div class="quiz"><h2>اختبري فهمك</h2><p>إذا ضاعفنا ارتفاع السقوط مع ثبات الجاذبية، فماذا يحدث لزمن السقوط؟</p>
 <label><input type="radio" name="q" value="a"> يتضاعف الزمن</label><label><input type="radio" name="q" value="b"> يزداد بعامل الجذر التربيعي لـ 2</label><label><input type="radio" name="q" value="c"> لا يتغير الزمن</label>
 <button class="secondary" id="checkBtn">تحققي من الإجابة</button><div class="feedback" id="feedback"></div></div></section></main>
-<footer>© MADAR PHYSICS LAB · تجربة تعليمية تفاعلية</footer>
+<footer>© PEXAVO· تجربة تعليمية تفاعلية</footer>
 <script>
 const H=document.getElementById('height'),G=document.getElementById('gravity'),ball=document.getElementById('ball'),scene=document.getElementById('scene'),start=document.getElementById('startBtn');let running=false,elapsed=0,last=0,raf=null;
 const $=id=>document.getElementById(id),vals=()=>{let h=+H.value,g=+G.value;return{h,g,t:Math.sqrt(2*h/g),v:Math.sqrt(2*g*h)}};

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADAR PHYSICS LAB | Experiment 02</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--cyan:#55d8ff;--gold:#e8c77a;--text:#eef6ff;--muted:#a9bdd2;--line:#29435f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#16365a 0,transparent 32%),linear-gradient(145deg,#06101f,#0a1d34 65%,#071426);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:24px 6vw;border-bottom:1px solid var(--line);background:#071426bb}.brand{letter-spacing:2px;color:var(--cyan);font-size:13px;font-weight:bold}.tag{color:var(--gold);font-size:13px;margin-top:7px}
+main{max-width:1080px;margin:28px auto;padding:0 18px}.intro{text-align:center;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:13px}.intro h1{font-size:clamp(25px,4vw,38px);margin:9px}.intro p{color:var(--muted);line-height:1.8;max-width:720px;margin:auto}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.card{background:linear-gradient(160deg,#10243d,#0b1b30);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 35px #0003}.card h2{font-size:18px;margin:0 0 16px;color:var(--gold)}
+.scene{height:340px;position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(#0b2340,#102d4b 70%,#172c3c);border:1px solid #34516e}.ground{position:absolute;bottom:24px;left:0;right:0;height:3px;background:#83b9c4}.height-line{position:absolute;right:36px;top:25px;bottom:28px;border-right:1px dashed #8aa9bd}.ball{position:absolute;width:25px;height:25px;border-radius:50%;right:calc(50% - 12px);top:28px;background:radial-gradient(circle at 30% 25%,#fff,#55d8ff 35%,#0879b5 78%);box-shadow:0 0 18px #55d8ff88}.measure{position:absolute;top:15px;right:15px;color:#d8e8f5;font-size:12px;background:#061426aa;padding:7px 10px;border-radius:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:11px 17px;font-weight:bold;cursor:pointer;font-size:14px}.primary{background:var(--cyan);color:#052039}.secondary{background:#1b3856;color:var(--text);border:1px solid #45627e}
+.controls{display:grid;gap:18px}.control label{display:flex;justify-content:space-between;margin-bottom:9px;font-size:14px}.control output{color:var(--cyan);font-weight:bold}input[type=range]{width:100%;accent-color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.stat{background:#08182a;border:1px solid #223c58;border-radius:12px;padding:13px}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:20px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.formula{margin-top:18px;padding:15px;background:#08182a;border-radius:12px;border:1px solid #223c58;line-height:2}.formula code{color:var(--gold);font-size:16px}.note{color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}.explain{margin-top:18px;line-height:1.9;color:#d8e6f3}.quiz{margin-top:18px}.quiz label{display:block;margin:9px 0}.feedback{color:var(--gold);min-height:24px;margin-top:10px;font-size:14px}footer{text-align:center;color:#718ba4;font-size:12px;padding:25px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.scene{height:300px}}
+</style></head><body>
+<header><div class="brand">MADAR PHYSICS LAB</div><div class="tag">نفهم الفيزياء… ونكتشف العالم</div></header>
+<main><section class="intro"><div class="eyebrow">المختبر التفاعلي · التجربة 02</div><h1>السقوط الحر: كيف يسقط الجسم؟</h1><p>غيّري ارتفاع الجسم، ثم ابدئي السقوط وشاهدي كيف تتغير سرعته مع الزمن. نهمل مقاومة الهواء ونفترض أن تسارع الجاذبية ثابت.</p></section>
+<div class="grid">
+<section class="card"><h2>مشهد السقوط</h2><div class="scene" id="scene"><div class="measure" id="heightLabel">الارتفاع: 20 m</div><div class="height-line"></div><div class="ball" id="ball"></div><div class="ground"></div></div>
+<div class="actions"><button class="primary" id="startBtn">ابدئي السقوط</button><button class="secondary" id="resetBtn">إعادة التجربة</button></div>
+<div class="stats"><div class="stat"><small>الزمن المنقضي</small><strong id="timeVal">0.00 s</strong></div><div class="stat"><small>السرعة اللحظية</small><strong id="speedVal">0.00 m/s</strong></div><div class="stat"><small>المسافة المقطوعة</small><strong id="distanceVal">0.00 m</strong></div><div class="stat"><small>التسارع</small><strong id="gVal">9.81 m/s²</strong></div></div></section>
+<section class="card"><h2>غيّري شروط التجربة</h2><div class="controls">
+<div class="control"><label for="height">ارتفاع السقوط <output id="heightOut">20 m</output></label><input id="height" type="range" min="2" max="100" step="1" value="20"></div>
+<div class="control"><label for="gravity">تسارع الجاذبية <output id="gravityOut">9.81 m/s²</output></label><input id="gravity" type="range" min="1" max="20" step=".01" value="9.81"></div></div>
+<div class="formula"><strong>العلاقات الفيزيائية</strong><br><code>y = ½ g t²</code> (المسافة المقطوعة)<br><code>v = g t</code> (السرعة)<br><code>t = √(2h / g)</code> (زمن الوصول)</div>
+<div class="stats"><div class="stat"><small>زمن الوصول المتوقع</small><strong id="totalTime">2.02 s</strong></div><div class="stat"><small>سرعة الاصطدام المتوقعة</small><strong id="finalSpeed">19.81 m/s</strong></div></div>
+<p class="note">ملاحظة: هذا نموذج مثالي. في الواقع قد تؤثر مقاومة الهواء، لذلك قد تختلف حركة الأجسام الفعلية عن النموذج، خصوصاً للأجسام ذات المساحة الكبيرة.</p></section></div>
+<section class="card explain"><h2>ماذا نلاحظ؟</h2>عند إهمال مقاومة الهواء، تسقط الأجسام قرب سطح الأرض بالتسارع نفسه تقريباً بصرف النظر عن كتلتها. تبدأ السرعة من الصفر وتزداد بمعدل ثابت؛ لذلك تزداد المسافة المقطوعة خلال فترات زمنية متساوية.
+<div class="quiz"><h2>اختبري فهمك</h2><p>إذا ضاعفنا ارتفاع السقوط مع ثبات الجاذبية، فماذا يحدث لزمن السقوط؟</p>
+<label><input type="radio" name="q" value="a"> يتضاعف الزمن</label><label><input type="radio" name="q" value="b"> يزداد بعامل الجذر التربيعي لـ 2</label><label><input type="radio" name="q" value="c"> لا يتغير الزمن</label>
+<button class="secondary" id="checkBtn">تحققي من الإجابة</button><div class="feedback" id="feedback"></div></div></section></main>
+<footer>© MADAR PHYSICS LAB · تجربة تعليمية تفاعلية</footer>
+<script>
+const H=document.getElementById('height'),G=document.getElementById('gravity'),ball=document.getElementById('ball'),scene=document.getElementById('scene'),start=document.getElementById('startBtn');let running=false,elapsed=0,last=0,raf=null;
+const $=id=>document.getElementById(id),vals=()=>{let h=+H.value,g=+G.value;return{h,g,t:Math.sqrt(2*h/g),v:Math.sqrt(2*g*h)}};
+function place(d){let f=Math.min(1,d/+H.value),travel=scene.clientHeight-58;ball.style.transform=`translateY(${f*travel}px)`}
+function render(){let{h,g,t,v}=vals();$('heightOut').textContent=h+' m';$('gravityOut').textContent=g.toFixed(2)+' m/s²';$('heightLabel').textContent='الارتفاع: '+h+' m';$('gVal').textContent=g.toFixed(2)+' m/s²';$('totalTime').textContent=t.toFixed(2)+' s';$('finalSpeed').textContent=v.toFixed(2)+' m/s';}
+function reset(){running=false;if(raf)cancelAnimationFrame(raf);elapsed=0;last=0;start.textContent='ابدئي السقوط';$('timeVal').textContent='0.00 s';$('speedVal').textContent='0.00 m/s';$('distanceVal').textContent='0.00 m';place(0)}
+function tick(ts){if(!running)return;if(!last)last=ts;elapsed+=Math.min((ts-last)/1000,.05);last=ts;let{h,g,t}=vals(),tt=Math.min(elapsed,t),d=Math.min(h,.5*g*tt*tt);$('timeVal').textContent=tt.toFixed(2)+' s';$('speedVal').textContent=(g*tt).toFixed(2)+' m/s';$('distanceVal').textContent=d.toFixed(2)+' m';place(d);if(elapsed>=t){running=false;start.textContent='إعادة التشغيل';return}raf=requestAnimationFrame(tick)}
+start.onclick=()=>{if(running)return;if(elapsed>=vals().t)reset();running=true;last=0;start.textContent='جارٍ السقوط…';raf=requestAnimationFrame(tick)};
+$('resetBtn').onclick=reset;H.oninput=()=>{reset();render()};G.oninput=()=>{reset();render()};
+$('checkBtn').onclick=()=>{let a=document.querySelector('input[name=q]:checked');$('feedback').textContent=!a?'اختاري إجابة أولاً.':a.value==='b'?'أحسنتِ! لأن t = √(2h/g)، وعند مضاعفة h يزداد الزمن بعامل √2.':'حاولي مجدداً: زمن السقوط يتناسب مع الجذر التربيعي للارتفاع.'};
+window.onresize=()=>place(0);render();place(0);
+</script></body></html>

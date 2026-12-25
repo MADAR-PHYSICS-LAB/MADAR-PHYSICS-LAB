@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEXAVO | Experiment 02 - Free Fall</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--cyan:#55d8ff;--gold:#e8c77a;--text:#eef6ff;--muted:#a9bdd2;--line:#29435f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#16365a 0,transparent 32%),linear-gradient(145deg,#06101f,#0a1d34 65%,#071426);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:24px 6vw;border-bottom:1px solid var(--line);background:#071426bb}.brand{letter-spacing:2px;color:var(--cyan);font-size:13px;font-weight:bold}.tag{color:var(--gold);font-size:13px;margin-top:7px}
+main{max-width:1080px;margin:28px auto;padding:0 18px}.intro{text-align:center;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:13px}.intro h1{font-size:clamp(25px,4vw,38px);margin:9px}.intro p{color:var(--muted);line-height:1.8;max-width:720px;margin:auto}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.card{background:linear-gradient(160deg,#10243d,#0b1b30);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 35px #0003}.card h2{font-size:18px;margin:0 0 16px;color:var(--gold)}
+.scene{height:340px;position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(#0b2340,#102d4b 70%,#172c3c);border:1px solid #34516e}.ground{position:absolute;bottom:24px;left:0;right:0;height:3px;background:#83b9c4}.height-line{position:absolute;right:36px;top:25px;bottom:28px;border-right:1px dashed #8aa9bd}.ball{position:absolute;width:25px;height:25px;border-radius:50%;right:calc(50% - 12px);top:28px;background:radial-gradient(circle at 30% 25%,#fff,#55d8ff 35%,#0879b5 78%);box-shadow:0 0 18px #55d8ff88}.measure{position:absolute;top:15px;right:15px;color:#d8e8f5;font-size:12px;background:#061426aa;padding:7px 10px;border-radius:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:11px 17px;font-weight:bold;cursor:pointer;font-size:14px}.primary{background:var(--cyan);color:#052039}.secondary{background:#1b3856;color:var(--text);border:1px solid #45627e}
+.controls{display:grid;gap:18px}.control label{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;font-size:14px}.control output{color:var(--cyan);font-weight:bold}input[type=range]{width:100%;accent-color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.stat{background:#08182a;border:1px solid #223c58;border-radius:12px;padding:13px}.stat small{display:block;color:var(--muted);margin-bottom:7px}.stat strong{font-size:20px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.formula{margin-top:18px;padding:15px;background:#08182a;border-radius:12px;border:1px solid #223c58;line-height:2}.formula code{color:var(--gold);font-size:16px}.note{color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}.explain{margin-top:18px;line-height:1.9;color:#d8e6f3}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.chartbox{background:#08182a;border:1px solid #223c58;border-radius:13px;padding:14px;min-width:0}.chartbox h3{margin:0 0 8px;color:var(--gold);font-size:15px}.chartbox canvas{width:100%;height:220px;display:block}.chartbox p{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.7}.quiz{margin-top:18px}.quiz label{display:block;margin:9px 0}.feedback{color:var(--gold);min-height:24px;margin-top:10px;font-size:14px}footer{text-align:center;color:#718ba4;font-size:12px;padding:25px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.scene{height:300px}.charts{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand">PEXAVO</div><div class="tag">نفهم الفيزياء… ونكتشف العالم</div></header>
+<main>
+<section class="intro"><div class="eyebrow">المختبر التفاعلي · التجربة 02</div><h1>السقوط الحر: كيف يسقط الجسم؟</h1><p>غيّري ارتفاع الجسم والجاذبية والسرعة الابتدائية، ثم شاهدي الحركة لحظة بلحظة. نهمل مقاومة الهواء ونفترض أن تسارع الجاذبية ثابت.</p></section>
+<div class="grid">
+<section class="card">
+<h2>مشهد الحركة</h2>
+<div class="scene" id="scene"><div class="measure" id="heightLabel">الارتفاع: 20 m</div><div class="height-line"></div><div class="ball" id="ball"></div><div class="ground"></div></div>
+<div class="actions"><button class="primary" id="startBtn">ابدئي الحركة</button><button class="secondary" id="resetBtn">إعادة التجربة</button></div>
+<div class="stats">
+<div class="stat"><small>الزمن المنقضي</small><strong id="timeVal">0.00 s</strong></div>
+<div class="stat"><small>السرعة اللحظية</small><strong id="speedVal">0.00 m/s</strong></div>
+<div class="stat"><small>الموضع عن نقطة الإطلاق</small><strong id="distanceVal">0.00 m</strong></div>
+<div class="stat"><small>التسارع</small><strong id="gVal">9.81 m/s²</strong></div>
+</div></section>
+<section class="card"><h2>غيّري شروط التجربة</h2><div class="controls">
+<div class="control"><label for="height">ارتفاع نقطة الإطلاق <output id="heightOut">20 m</output></label><input id="height" type="range" min="2" max="100" step="1" value="20"></div>
+<div class="control"><label for="gravity">تسارع الجاذبية <output id="gravityOut">9.81 m/s²</output></label><input id="gravity" type="range" min="1" max="20" step=".01" value="9.81"></div>
+<div class="control"><label for="velocity">السرعة الابتدائية (موجب للأعلى) <output id="velocityOut">0.00 m/s</output></label><input id="velocity" type="range" min="-8" max="8" step=".1" value="0"></div>
+</div>
+<div class="formula"><strong>العلاقات الفيزيائية</strong><br>
+<code>y(t) = v₀t + ½gt²</code> (الإزاحة إلى الأسفل)<br>
+<code>v(t) = v₀ + gt</code> (السرعة الجبرية إلى الأسفل)<br>
+<code>h(t) = h₀ − y(t)</code> (الارتفاع عن الأرض)
+</div>
+<div class="stats"><div class="stat"><small>زمن الوصول المتوقع</small><strong id="totalTime">—</strong></div><div class="stat"><small>سرعة الاصطدام المتوقعة</small><strong id="finalSpeed">—</strong></div></div>
+<p class="note">اتُّخذ الاتجاه نحو الأسفل موجباً في الحسابات. لذلك تكون السرعة الابتدائية سالبة عند القذف إلى الأعلى وموجبة عند القذف إلى الأسفل.</p>
+</section></div>
+<section class="card" style="margin-top:18px"><h2>التمثيل البياني للحركة</h2><p class="note">تتغير المنحنيات تلقائياً عند تعديل الشروط. النقطة الذهبية تمثل حالة الجسم عند الزمن الحالي.</p>
+<div class="charts">
+<div class="chartbox"><h3>السرعة بدلالة الزمن v(t)</h3><canvas id="velocityChart"></canvas><p>يمثل ميل المستقيم تسارع الجاذبية الثابت.</p></div>
+<div class="chartbox"><h3>الإزاحة بدلالة الزمن y(t)</h3><canvas id="distanceChart"></canvas><p>منحنى قطع مكافئ بسبب التسارع الثابت.</p></div>
+</div></section>
+<section class="card explain"><h2>ماذا نلاحظ؟</h2><p>تؤثر الجاذبية في الجسم بتسارع ثابت نحو الأسفل. إذا قُذف الجسم إلى الأعلى فإن سرعته تتناقص حتى تصبح صفراً لحظة بلوغ أقصى ارتفاع، ثم يبدأ في الهبوط. وإذا قُذف إلى الأسفل تضاف السرعة الابتدائية إلى أثر الجاذبية.</p>
+<div class="quiz"><h2>اختبري فهمك</h2><p>عند قذف جسم إلى الأعلى، ماذا يحدث لسرعته أثناء صعوده؟</p>
+<label><input type="radio" name="q" value="a"> تزداد</label><label><input type="radio" name="q" value="b"> تتناقص حتى تصبح صفراً عند أعلى نقطة</label><label><input type="radio" name="q" value="c"> تبقى ثابتة</label>
+<button class="secondary" id="checkBtn">تحققي من الإجابة</button><div class="feedback" id="feedback"></div></div></section>
+</main><footer>© PEXAVO · تجربة تعليمية تفاعلية</footer>
+<script>
+const $=id=>document.getElementById(id);
+const H=$('height'),G=$('gravity'),V=$('velocity'),ball=$('ball'),scene=$('scene'),start=$('startBtn');
+let running=false,elapsed=0,last=0,raf=null;
+function values(){
+ const h0=+H.value,g=+G.value,v0=+V.value;
+ // Solve h0 - v0*t - 0.5*g*t^2 = 0; positive root.
+ const tHit=(-v0+Math.sqrt(v0*v0+2*g*h0))/g;
+ const vHit=v0+g*tHit;
+ return {h0,g,v0,tHit,vHit};
+}
+function stateAt(t){
+ const {h0,g,v0}=values();
+ const y=v0*t+.5*g*t*t, v=v0+g*t;
+ return {y,v,height:h0-y};
+}
+function place(y){
+ const {h0}=values(), f=Math.max(0,Math.min(1,y/h0));
+ const travel=scene.clientHeight-58;
+ ball.style.transform=`translateY(${f*travel}px)`;
+}
+function render(){
+ const {h0,g,v0,tHit,vHit}=values();
+ $('heightOut').textContent=h0+' m';
+ $('gravityOut').textContent=g.toFixed(2)+' m/s²';
+ $('velocityOut').textContent=v0.toFixed(2)+' m/s';
+ $('heightLabel').textContent='ارتفاع الإطلاق: '+h0+' m';
+ $('gVal').textContent=g.toFixed(2)+' m/s²';
+ $('totalTime').textContent=tHit.toFixed(2)+' s';
+ $('finalSpeed').textContent=Math.abs(vHit).toFixed(2)+' m/s';
+}
+function reset(){
+ running=false;if(raf)cancelAnimationFrame(raf);
+ elapsed=0;last=0;start.textContent='ابدئي الحركة';
+ $('timeVal').textContent='0.00 s';$('speedVal').textContent=Math.abs(+V.value).toFixed(2)+' m/s';
+ $('distanceVal').textContent='0.00 m';place(0);drawCharts(0);
+}
+function tick(ts){
+ if(!running)return;if(!last)last=ts;
+ elapsed+=Math.min((ts-last)/1000,.05);last=ts;
+ const {tHit}=values(),tt=Math.min(elapsed,tHit),s=stateAt(tt);
+ $('timeVal').textContent=tt.toFixed(2)+' s';
+ $('speedVal').textContent=Math.abs(s.v).toFixed(2)+' m/s';
+ $('distanceVal').textContent=s.y.toFixed(2)+' m';
+ place(s.y);drawCharts(tt);
+ if(elapsed>=tHit){running=false;start.textContent='إعادة التشغيل';return}
+ raf=requestAnimationFrame(tick);
+}
+start.onclick=()=>{if(running)return;if(elapsed>=values().tHit)reset();running=true;last=0;start.textContent='الحركة جارية…';raf=requestAnimationFrame(tick)};
+$('resetBtn').onclick=reset;
+[H,G,V].forEach(el=>el.oninput=()=>{reset();render();drawCharts(0)});
+$('checkBtn').onclick=()=>{const a=document.querySelector('input[name=q]:checked');$('feedback').textContent=!a?'اختاري إجابة أولاً.':a.value==='b'?'أحسنتِ! تتناقص السرعة أثناء الصعود بسبب التسارع المتجه إلى الأسفل.':'حاولي مجدداً: تسارع الجاذبية يعاكس اتجاه حركة الجسم أثناء صعوده.'};
+function drawGraph(canvasId,kind,currentTime){
+ const canvas=$(canvasId),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(300,rect.width)*dpr;canvas.height=220*dpr;
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=canvas.width/dpr,Hc=220,p={l:48,r:12,t:14,b:32},w=W-p.l-p.r,hc=Hc-p.t-p.b;
+ const {h0,g,v0,tHit}=values(),tMax=tHit;
+ const samples=101, vals=[];
+ for(let i=0;i<samples;i++){const t=tMax*i/(samples-1),s=stateAt(t);vals.push(kind==='v'?s.v:s.y)}
+ let minY=Math.min(0,...vals),maxY=Math.max(0,...vals);
+ if(maxY-minY<1){maxY=minY+1}
+ const pad=(maxY-minY)*.08;minY-=pad;maxY+=pad;
+ const xMap=x=>p.l+(x/tMax)*w,yMap=y=>p.t+hc-(y-minY)/(maxY-minY)*hc;
+ ctx.clearRect(0,0,W,Hc);ctx.font='11px Tahoma';ctx.strokeStyle='#29435f';ctx.fillStyle='#a9bdd2';ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){let yy=p.t+hc-i*hc/4;ctx.beginPath();ctx.moveTo(p.l,yy);ctx.lineTo(W-p.r,yy);ctx.stroke();let val=minY+(maxY-minY)*i/4;ctx.fillText(val.toFixed(1),3,yy+4)}
+ for(let i=0;i<=4;i++){let xx=p.l+i*w/4;ctx.beginPath();ctx.moveTo(xx,p.t);ctx.lineTo(xx,p.t+hc);ctx.stroke();ctx.fillText((tMax*i/4).toFixed(1),xx-9,Hc-9)}
+ ctx.strokeStyle='#8aa9bd';ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,p.t+hc);ctx.lineTo(W-p.r,p.t+hc);ctx.stroke();
+ ctx.strokeStyle='#55d8ff';ctx.lineWidth=2.5;ctx.beginPath();
+ vals.forEach((y,i)=>{const x=tMax*i/(samples-1),px=xMap(x),py=yMap(y);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();
+ const tc=Math.min(currentTime,tMax),s=stateAt(tc),yc=kind==='v'?s.v:s.y;
+ ctx.fillStyle='#e8c77a';ctx.beginPath();ctx.arc(xMap(tc),yMap(yc),5,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#a9bdd2';ctx.fillText('t (s)',W-34,Hc-9);
+}
+function drawCharts(time=elapsed){drawGraph('velocityChart','v',time);drawGraph('distanceChart','y',time)}
+window.onresize=()=>{place(stateAt(elapsed).y);drawCharts()};
+render();place(0);drawCharts(0);
+</script></body></html>
